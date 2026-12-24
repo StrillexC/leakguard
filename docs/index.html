@@ -1,30 +1,136 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeakGuard — Stop Burning Money on GitHub Copilot &amp; CI/CD</title>
-<meta name="description" content="LeakGuard audits GitHub Copilot seats and CI/CD runners to find money leaks.">
-<link rel="canonical" href="https://strillexc.github.io/leakguard/">
-<style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1220;color:#e5e7eb}main{max-width:960px;margin:auto;padding:48px 20px}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05}.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:24px;margin:20px 0}a{color:#38bdf8}.btn{display:inline-block;background:#22c55e;color:#052e16;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none}li{margin:8px 0}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeakGuard — Stop Burning Money on GitHub Copilot & CI/CD</title>
+  <meta name="description" content="LeakGuard audits unused GitHub Copilot seats, expensive CI/CD runners, missing cache/concurrency/timeouts, and forgotten artifacts. Free basic audit; Pro Bundle $49 USDC one-time or $99/month for companies.">
+  <link rel="canonical" href="https://strillexc.github.io/leakguard/">
+  <meta property="og:title" content="LeakGuard — GitHub FinOps Audit">
+  <meta property="og:description" content="Stop burning $500–$3,000/month on unused Copilot seats and unoptimized CI/CD runners.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://strillexc.github.io/leakguard/">
+  <style>
+    :root{--bg:#070b14;--panel:#0f1624;--panel2:#151f32;--border:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--green:#10b981;--blue:#3b82f6;--amber:#f59e0b;--red:#ef4444}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,rgba(59,130,246,.25),transparent),radial-gradient(800px 400px at 10% 0%,rgba(16,185,129,.18),transparent),var(--bg);color:var(--text);line-height:1.55}
+    a{color:#93c5fd}.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:42px}
+    .logo{font-size:24px;font-weight:900;letter-spacing:-.02em}.logo span{color:var(--green)}
+    nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--text)}
+    .badge{display:inline-block;background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.35);font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;margin-bottom:16px}
+    h1{font-size:clamp(34px,6vw,62px);line-height:1.03;letter-spacing:-.035em;margin:0 0 18px;max-width:900px}
+    h1 .money{color:var(--green)} .lead{font-size:clamp(17px,2.4vw,21px);color:#cbd5e1;max-width:780px;margin:0 0 26px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+    .btn{display:inline-block;padding:14px 20px;border-radius:12px;font-weight:800;text-decoration:none;border:1px solid var(--border);background:var(--panel2);color:var(--text)}
+    .btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}.btn.green{background:var(--green);border-color:var(--green);color:#04120c}
+    .note{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:34px 0}
+    .card{background:rgba(15,22,36,.92);border:1px solid var(--border);border-radius:18px;padding:20px}
+    .card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}
+    .sev{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}.red{color:#fca5a5}.amber{color:#fcd34d}.blue{color:#93c5fd}
+    h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.025em;margin:48px 0 14px}
+    .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .price{font-size:42px;font-weight:900;letter-spacing:-.03em;margin:8px 0}.price small{font-size:15px;color:var(--muted);font-weight:700}
+    ul{padding-left:20px;color:#cbd5e1}li{margin:7px 0}.featured{border-color:rgba(16,185,129,.65);box-shadow:0 0 0 1px rgba(16,185,129,.25),0 24px 60px rgba(0,0,0,.35)}
+    .audit{background:#020617;border:1px solid var(--border);border-radius:18px;padding:20px;overflow:auto}
+    .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #111827;padding:12px 0;min-width:560px}.row:last-child{border-bottom:0}
+    .save{color:var(--green);font-weight:900;white-space:nowrap}footer{border-top:1px solid var(--border);margin-top:54px;padding-top:22px;color:var(--muted);font-size:13px}
+    @media(max-width:640px){.row{min-width:0;flex-direction:column;gap:2px}.btn{width:100%;text-align:center}}
+  </style>
 </head>
-<body><main>
-<p>💸 LeakGuard — GitHub FinOps Audit</p>
-<h1>Stop burning $500–$3,000/month on unused GitHub Copilot seats and unoptimized CI/CD runners.</h1>
-<p>LeakGuard audits your GitHub account/organization and surfaces money leaks before they drain your budget.</p>
-<p><a class="btn" href="https://TU-DOMINIO-CHECKOUT.com">Get LeakGuard Pro</a> <a href="https://github.com/StrillexC/leakguard">View repository</a></p>
-<section class="card"><h2>What LeakGuard detects</h2><ul>
-<li>Inactive Copilot seats ($19–$39/month each)</li>
-<li>macOS runners at 10x and Windows runners at 2x cost</li>
-<li>Missing concurrency controls</li>
-<li>Missing dependency cache</li>
-<li>Missing job timeouts</li>
-<li>Forgotten artifacts consuming storage</li>
-</ul></section>
-<section class="card"><h2>Pricing</h2>
-<p><strong>Free Open-Source — $0:</strong> basic audit + demo.</p>
-<p><strong>Pro Bundle — $49 USDC one-time or $99/month for companies:</strong> Web SaaS + APK + advanced rules + deployment support.</p>
-<p><a class="btn" href="https://TU-DOMINIO-CHECKOUT.com">Get LeakGuard Pro</a></p></section>
-<section class="card"><h2>Android APK</h2><p>GitHub Actions compiles the APK. Download the LeakGuard-APK artifact from Actions.</p><p><a href="https://github.com/StrillexC/leakguard/actions">Open GitHub Actions</a></p></section>
-<p>Security: read-only audit. No tokens, keys, or .env files in the repository.</p>
-</main></body></html>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">💸 Leak<span>Guard</span></div>
+      <nav>
+        <a href="#leaks">What it finds</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/StrillexC/leakguard">GitHub repo</a>
+        <a href="https://github.com/StrillexC/leakguard/actions/workflows/build-apk.yml">Download APK</a>
+      </nav>
+    </header>
+
+    <section>
+      <span class="badge">GITHUB FINOPS AUDIT · WEB + ANDROID APK</span>
+      <h1>Stop burning <span class="money">$500–$3,000/month</span> on unused GitHub Copilot seats and unoptimized CI/CD runners.</h1>
+      <p class="lead">LeakGuard audits your GitHub account or organization, ranks the money leaks most teams never notice, and gives you a concrete fix for every finding.</p>
+      <div class="cta">
+        <a class="btn green" href="https://TU-DOMINIO-CHECKOUT.com">Buy Pro with PayPal — $49</a>
+        <a class="btn primary" href="https://TU-WEB-LEAKGUARD.example/">Try the web demo (free, limited)</a>
+        <a class="btn" href="https://github.com/StrillexC/leakguard">View free open-source version</a>
+        <a class="btn" href="https://github.com/StrillexC/leakguard/actions/workflows/build-apk.yml">Download Android APK</a>
+      </div>
+      <p class="note">Checkout link is a placeholder until the real USDC checkout is connected. The free version includes the basic audit and demo mode.</p>
+    </section>
+
+    <section id="leaks">
+      <h2>What LeakGuard detects</h2>
+      <div class="grid">
+        <article class="card"><div class="sev red">Critical</div><h3>Inactive Copilot seats</h3><p>Seats unused for 30+ days at $19–$39/month each, quietly renewing while nobody codes with them.</p></article>
+        <article class="card"><div class="sev amber">High</div><h3>Expensive runners</h3><p>macOS runners cost about 10x Linux per minute; Windows about 2x. LeakGuard flags jobs that can move to Ubuntu.</p></article>
+        <article class="card"><div class="sev amber">High</div><h3>Stale builds</h3><p>Missing <code>concurrency.cancel-in-progress</code> means obsolete pull-request builds keep burning paid minutes.</p></article>
+        <article class="card"><div class="sev blue">Medium</div><h3>No cache, no timeout</h3><p>Dependency reinstalls on every push and jobs without <code>timeout-minutes</code> can waste hours when something hangs.</p></article>
+        <article class="card"><div class="sev blue">Medium</div><h3>Forgotten artifacts</h3><p>Old build artifacts accumulate storage past 14 days instead of expiring with a short retention policy.</p></article>
+        <article class="card"><div class="sev amber">High</div><h3>Failing CI waste</h3><p>Repeated failed workflow runs burn rounded-up minutes. LeakGuard surfaces the pattern before it becomes the monthly bill.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Example audit</h2>
+      <div class="audit" aria-label="Example LeakGuard audit findings">
+        <div class="row"><span><strong>14 inactive Copilot seats</strong><br><span class="note">No activity for more than 30 days</span></span><span class="save">+$546/mo</span></div>
+        <div class="row"><span><strong>Backend tests on macOS runner</strong><br><span class="note">Move to ubuntu-latest when Apple tooling is not required</span></span><span class="save">+$320/mo</span></div>
+        <div class="row"><span><strong>No concurrency cancellation</strong><br><span class="note">Stale pull-request builds keep running</span></span><span class="save">+$145/mo</span></div>
+        <div class="row"><span><strong>420 old artifacts</strong><br><span class="note">Storage retained far beyond its useful life</span></span><span class="save">+$95/mo</span></div>
+      </div>
+      <p class="note">Example figures are illustrative. Your audit uses your GitHub data and shows the fix for each finding.</p>
+    </section>
+
+    <section id="pricing">
+      <h2>Pricing</h2>
+      <div class="prices">
+        <article class="card">
+          <h3>Free Open-Source</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li>Basic GitHub FinOps audit — top 3 findings, fixes locked</li>
+            <li>Web app + Android APK</li>
+            <li>Demo mode before connecting GitHub</li>
+            <li>Read-only findings with concrete fixes</li>
+          </ul>
+          <p><a class="btn" href="https://github.com/StrillexC/leakguard">Start free on GitHub</a></p>
+        </article>
+        <article class="card featured">
+          <span class="badge">PRO BUNDLE</span>
+          <h3>For teams that want the leaks gone</h3>
+          <div class="price">$49 <small>one-time via PayPal</small></div>
+          <p class="note">or <strong>$99/month</strong> for companies</p>
+          <ul>
+            <li>Web SaaS + Android APK</li>
+            <li>Every finding unlocked, copy-ready fixes, CSV export</li>
+            <li>License code activation after PayPal payment</li>
+            <li>Deployment support</li>
+            <li>Private Pro repository access after payment</li>
+          </ul>
+          <p><a class="btn green" href="https://TU-DOMINIO-CHECKOUT.com">Buy Pro with PayPal</a></p>
+          <p class="note">Placeholder checkout — replace with the real PayPal checkout URL before taking payments. After payment you receive a license code that unlocks Pro in the web app and Android APK.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Run it in two minutes</h2>
+      <div class="grid">
+        <article class="card"><h3>1. Open the repo</h3><p>Clone <a href="https://github.com/StrillexC/leakguard">github.com/StrillexC/leakguard</a> and follow the web or Android quick start.</p></article>
+        <article class="card"><h3>2. Sign in safely</h3><p>Use GitHub OAuth, a personal access token, or demo mode. Login is required before the dashboard.</p></article>
+        <article class="card"><h3>3. Fix the leaks</h3><p>Review ranked findings, copy the suggested fix, and stop paying for seats, minutes, and storage you do not use.</p></article>
+      </div>
+      <p><a class="btn primary" href="https://github.com/StrillexC/leakguard/actions/workflows/build-apk.yml">Get the APK from GitHub Actions</a></p>
+    </section>
+
+    <footer>
+      LeakGuard is read-only: it reports fixes and never modifies your repositories. Android APK builds are produced by GitHub Actions from the public repository.
+    </footer>
+  </main>
+</body>
+</html>
