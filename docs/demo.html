@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeakGuard Free Demo — GitHub FinOps Audit</title>
+<meta name="description" content="Try the free limited LeakGuard demo: top 3 GitHub money leaks, fixes locked until Pro.">
+<link rel="canonical" href="https://strillexc.github.io/leakguard/demo.html">
+<style>
+:root{--bg:#070b14;--panel:#0f1624;--panel2:#151f32;--border:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--green:#10b981;--blue:#3b82f6;--amber:#f59e0b;--red:#ef4444}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 480px at 80% -10%,rgba(59,130,246,.25),transparent),radial-gradient(700px 420px at 10% 0%,rgba(16,185,129,.18),transparent),var(--bg);color:var(--text);line-height:1.55}
+a{color:#93c5fd}.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:36px}.logo{font-size:24px;font-weight:900}.logo span{color:var(--green)}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}nav a{color:var(--muted);text-decoration:none}
+.badge{display:inline-block;background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.35);font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px}.money{color:var(--green)}.lead{color:#cbd5e1;font-size:18px;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:28px 0}.card{background:rgba(15,22,36,.94);border:1px solid var(--border);border-radius:18px;padding:20px}
+label{display:block;font-size:13px;color:var(--muted);font-weight:700;margin:12px 0 6px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:15px}
+.btn{display:inline-block;padding:13px 18px;border-radius:12px;font-weight:800;text-decoration:none;border:1px solid var(--border);background:var(--panel2);color:var(--text);cursor:pointer;font-size:15px}.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}.btn.green{background:var(--green);border-color:var(--green);color:#04120c}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}.stat small{color:var(--muted);font-weight:700}.stat strong{display:block;font-size:28px;margin-top:4px}
+.finding{border:1px solid var(--border);border-radius:16px;padding:18px;margin:12px 0;background:rgba(15,22,36,.94)}.finding h3{margin:6px 0}.sev{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}.red{color:#fca5a5}.amber{color:#fcd34d}.blue{color:#93c5fd}.save{color:var(--green);font-weight:900;float:right}.locked{margin-top:12px;padding:12px;border:1px dashed rgba(245,158,11,.55);border-radius:12px;color:#fcd34d;background:rgba(245,158,11,.08);font-weight:700}
+.note{color:var(--muted);font-size:13px}.hidden-note{padding:16px;border:1px solid rgba(16,185,129,.45);border-radius:16px;background:rgba(16,185,129,.08)}footer{border-top:1px solid var(--border);margin-top:48px;padding-top:20px;color:var(--muted);font-size:13px}
+@media(max-width:640px){.btn{width:100%;text-align:center;margin:6px 0}.save{float:none;display:block}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="logo">💸 Leak<span>Guard</span></div>
+  <nav><a href="index.html">Home</a><a href="#demo">Free demo</a><a href="#pro">Pro $49</a><a href="https://github.com/StrillexC/leakguard">GitHub repo</a></nav>
+</header>
+
+<section>
+  <span class="badge">FREE WEB DEMO · LIMITED · NO SIGN-UP</span>
+  <h1>See your top <span class="money">3 GitHub money leaks</span> free.</h1>
+  <p class="lead">Adjust the numbers for your team. The free demo ranks the biggest leaks, but copy-ready fixes, every finding and CSV export stay locked until Pro.</p>
+</section>
+
+<section id="demo" class="grid">
+  <form class="card" id="demoForm">
+    <h2 style="margin-top:0">Your team</h2>
+    <label for="seats">Inactive Copilot seats (30+ days)</label>
+    <input id="seats" type="number" min="0" max="10000" value="14">
+    <label for="seatPrice">Copilot seat price / month</label>
+    <select id="seatPrice"><option value="19">$19</option><option value="39" selected>$39</option></select>
+    <label for="macMinutes">macOS runner minutes / month</label>
+    <input id="macMinutes" type="number" min="0" max="1000000" value="4000">
+    <label for="staleBuilds">Stale PR builds / month</label>
+    <input id="staleBuilds" type="number" min="0" max="100000" value="290">
+    <label for="artifactGb">Old artifacts stored (GB)</label>
+    <input id="artifactGb" type="number" min="0" max="100000" value="18">
+    <label><input id="noCache" type="checkbox" checked style="width:auto"> Workflows reinstall dependencies without cache</label>
+    <label><input id="noTimeout" type="checkbox" checked style="width:auto"> Jobs have no timeout-minutes</label>
+    <p><button class="btn primary" type="submit">Run free demo audit</button></p>
+    <p class="note">Demo runs in your browser with the numbers you enter. It does not connect to GitHub or collect your data.</p>
+  </form>
+
+  <div class="card">
+    <h2 style="margin-top:0">Free result</h2>
+    <div class="stats">
+      <div class="stat"><small>Visible monthly leak</small><strong id="monthly">$0</strong></div>
+      <div class="stat"><small>Visible yearly leak</small><strong id="yearly">$0</strong></div>
+      <div class="stat"><small>Findings shown</small><strong>Top 3</strong></div>
+    </div>
+    <div id="results" aria-live="polite"></div>
+    <div class="hidden-note" id="hiddenNote"></div>
+  </div>
+</section>
+
+<section id="pro" class="card">
+  <span class="badge">PRO BUNDLE</span>
+  <h2 style="margin-top:0">Unlock everything for $49</h2>
+  <p>Pro shows every finding, copy-ready fixes, CSV export, web + Android access, and a license code after PayPal payment.</p>
+  <p><a class="btn green" href="https://TU-DOMINIO-CHECKOUT.com">Buy Pro with PayPal — $49</a>
+  <a class="btn" href="https://github.com/StrillexC/leakguard">View GitHub repo</a></p>
+  <p class="note">PayPal checkout link is a placeholder until the real checkout is connected. Do not pay through the placeholder.</p>
+</section>
+
+<footer>LeakGuard is read-only: it reports fixes and never modifies your repositories. Demo figures are estimates from your inputs.</footer>
+</main>
+<script>
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+function runDemo(event){
+  if(event) event.preventDefault();
+  const seats=+document.getElementById('seats').value||0;
+  const seatPrice=+document.getElementById('seatPrice').value||19;
+  const macMinutes=+document.getElementById('macMinutes').value||0;
+  const staleBuilds=+document.getElementById('staleBuilds').value||0;
+  const artifactGb=+document.getElementById('artifactGb').value||0;
+  const findings=[
+    {sev:'Critical',cls:'red',title:seats+' inactive Copilot seats',detail:'Seats unused for 30+ days keep renewing.',usd:seats*seatPrice},
+    {sev:'High',cls:'amber',title:'Backend jobs on macOS runners',detail:'macOS minutes cost about 10x Linux; movable jobs are premium-priced.',usd:macMinutes*0.08},
+    {sev:'High',cls:'amber',title:'Stale PR builds keep running',detail:'Without concurrency cancellation, obsolete builds burn paid minutes.',usd:staleBuilds*0.5},
+    {sev:'Medium',cls:'blue',title:'Forgotten artifacts',detail:'Old artifacts accumulate storage past their useful life.',usd:artifactGb*5.3}
+  ];
+  if(document.getElementById('noCache').checked) findings.push({sev:'Medium',cls:'blue',title:'Dependencies without cache',detail:'Packages reinstall on every push.',usd:50});
+  if(document.getElementById('noTimeout').checked) findings.push({sev:'Medium',cls:'blue',title:'No timeout-minutes',detail:'A hung job can consume hours before GitHub stops it.',usd:45});
+  const ranked=findings.filter(f=>f.usd>0).sort((a,b)=>b.usd-a.usd);
+  const visible=ranked.slice(0,3), hidden=ranked.slice(3);
+  const monthly=visible.reduce((s,f)=>s+f.usd,0);
+  document.getElementById('monthly').textContent=money(monthly)+'/mo';
+  document.getElementById('yearly').textContent=money(monthly*12)+'/yr';
+  document.getElementById('results').innerHTML=visible.length?visible.map(f=>`
+    <article class="finding"><span class="save">+${money(f.usd)}/mo</span>
+    <div class="sev ${f.cls}">${f.sev}</div><h3>${f.title}</h3><p>${f.detail}</p>
+    <div class="locked">🔒 Fix locked in Free — unlock copy-ready fix with Pro</div></article>`).join('')
+    :'<p>No leaks with those numbers. Try increasing inactive seats or runner minutes.</p>';
+  const hiddenUsd=hidden.reduce((s,f)=>s+f.usd,0);
+  document.getElementById('hiddenNote').innerHTML=hidden.length
+    ? `<strong>${hidden.length} more finding${hidden.length>1?'s':''} hidden</strong> worth about <strong>${money(hiddenUsd)}/mo</strong>. Pro unlocks every finding, fixes and CSV export.`
+    : '<strong>Pro unlocks</strong> copy-ready fixes, CSV export and the full web + Android audit.';
+}
+document.getElementById('demoForm').addEventListener('submit',runDemo);
+document.querySelectorAll('#demoForm input,#demoForm select').forEach(el=>el.addEventListener('input',runDemo));
+runDemo();
+</script>
+</body>
+</html>

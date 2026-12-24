@@ -2,7 +2,8 @@
 
 **Stop burning $500–$3,000/month on unused GitHub Copilot seats and unoptimized CI/CD runners.**
 
-🌐 **Website:** https://strillexc.github.io/leakguard/
+🌐 **Website:** https://strillexc.github.io/leakguard/  
+🧪 **Free web demo:** https://strillexc.github.io/leakguard/demo.html
 
 LeakGuard audits your GitHub account/organization and surfaces the money leaks
 most teams never notice, with a concrete fix for each finding:
@@ -63,8 +64,10 @@ gradle assembleDebug --no-daemon
 - Issue a license after confirming PayPal payment:
   `POST /license/issue` with header `x-admin-token: $LICENSE_ADMIN_TOKEN`
   and JSON `{"email": "buyer@example.com", "days": 365}`.
-- Try the web version: deploy `web/` (Railway/Render) and open it — demo mode
-  is free and limited; sign in with GitHub OAuth/token for a real audit.
+- Try the free web demo now:
+  https://strillexc.github.io/leakguard/demo.html — top 3 findings, fixes
+  locked, no sign-up. For a real audit, deploy `web/` (Railway/Render) and
+  sign in with GitHub OAuth/token.
 
 ## Repository layout
 
